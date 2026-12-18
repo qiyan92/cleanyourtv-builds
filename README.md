@@ -20,6 +20,8 @@
 
 仓库 → Actions → **Build cleanyourtv (cloud)** → **Run workflow**，可以留空（取官方最新版本）或填一个具体版本号（如 `3.8.0`，对应官方 tag `v3.8.0`）。
 
+> GitHub 规则：公开仓库连续 60 天没有任何仓库活动时，会自动停用定时工作流。如果哪天发现不再自动编译，到 Actions 页点一下 **Run workflow**（或重新启用该工作流）即可恢复。
+
 ## 签名
 
 使用仓库里的 `.github/cyt-debug.keystore`（Android Debug 签名，和电视助手内置的 cleanyourtv v3.7.0 同一把密钥），工作流会强制用它给 release 包签名并用 `apksigner` 校验。证书 SHA-256：
