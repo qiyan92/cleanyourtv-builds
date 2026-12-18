@@ -61,6 +61,12 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Checkout this repository (signing keystore)
+        if: steps.check.outputs.exists == 'false'
+        uses: actions/checkout@v4
+        with:
+          path: self
+
       - name: Checkout cleanyourtv source
         if: steps.check.outputs.exists == 'false'
         uses: actions/checkout@v4
@@ -99,7 +105,7 @@ jobs:
         run: |
           set -euo pipefail
           KEYSTORE="$RUNNER_TEMP/cyt-signing.keystore"
-          cp .github/cyt-debug.keystore "$KEYSTORE"
+          cp self/.github/cyt-debug.keystore "$KEYSTORE"
           cat > "$RUNNER_TEMP/cyt-sign.gradle" <<EOF
           allprojects {
             afterEvaluate { proj ->
